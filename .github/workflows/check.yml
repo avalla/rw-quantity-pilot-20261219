@@ -1,0 +1,21 @@
+name: Test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  quantity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          node --input-type=module <<'JS'
+          import { limit } from './limit.mjs';
+          import { readFileSync } from 'node:fs';
+          import assert from 'node:assert/strict';
+          const doc = readFileSync('README.md', 'utf8');
+          assert.equal(limit, 12);
+          assert.ok(doc.startsWith('# Quantity limit\n'));
+          if (process.env.GITHUB_EVENT_NAME === 'pull_request') assert.ok(doc.includes('12'));
+          JS
