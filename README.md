@@ -1,3 +1,3 @@
 # Quantity limit
 
-The exported quantity limit is 12.
+The module exports `limit` with the value 12.
